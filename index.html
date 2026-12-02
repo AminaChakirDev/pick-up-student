@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Roue de la Promo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true"></div>
+    <h1>La Roue de la Promo<small>Qui répond ? Le hasard décide… un peu aidé.</small></h1>
+    <div class="spacer"></div>
+    <span class="pill" id="sync"><span class="dot ok"></span><span>Enregistré sur ce navigateur</span></span>
+    <button class="btn icon" id="soundBtn" title="Son on/off">🔊</button>
+    <button class="btn" id="manageBtn">👥 Gérer la promo</button>
+  </header>
+
+  <div class="grid">
+    <section class="card stage">
+      <h2>🎯 Tirage au sort</h2>
+      <div class="reel-frame" id="reelFrame">
+        <div class="reel"><div class="reel-inner" id="reelInner"><div class="reel-item placeholder">???</div></div></div>
+      </div>
+      <div class="controls">
+        <button class="draw" id="drawBtn">🎲 Tirer au sort <span class="kbd">Espace</span></button>
+        <div class="result" id="result">
+          <p id="resultText"></p>
+          <div class="actions">
+            <button class="act ok" id="okBtn">✓ A répondu<small>chances ÷ 2</small></button>
+            <button class="act pass" id="passBtn">↻ Passe son tour<small>chances × 1,6</small></button>
+          </div>
+          <div class="actions">
+            <button class="act abs" id="absBtn">🚪 Absent·e — retirer et relancer</button>
+            <button class="act abs" id="cancelBtn">✕ Ne pas compter</button>
+          </div>
+        </div>
+        <div class="empty-stage" id="emptyStage" style="display:none">
+          <p>Commence par ajouter les apprenants de ta promo.</p>
+          <button class="draw" id="emptyAdd">👥 Ajouter la promo</button>
+        </div>
+      </div>
+      <div class="rules">
+        <div><b>✓ A répondu</b>ses chances sont divisées par 2 pour la suite.</div>
+        <div><b>↻ Passe son tour</b>ses chances augmentent (×1,6) : ça reviendra !</div>
+        <div><b>⚖️ Rééquilibrage</b>à chaque tirage, les chances basses remontent doucement.</div>
+      </div>
+    </section>
+
+    <aside class="card panel">
+      <div class="panel-head">
+        <h2>Chances</h2>
+        <span class="count" id="count"></span>
+        <button class="btn" id="allPresentBtn" title="Marquer tout le monde présent">Tous présents</button>
+      </div>
+      <div class="list" id="list"></div>
+      <p class="hint">Clique sur un nom pour le marquer absent·e ou présent·e.</p>
+    </aside>
+  </div>
+
+  <section class="card history">
+    <div class="panel-head">
+      <h2>Historique</h2>
+      <button class="btn" id="undoBtn">↶ Annuler la dernière action</button>
+    </div>
+    <ul class="hist-list" id="hist"></ul>
+  </section>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="card modal" role="dialog" aria-labelledby="mTitle">
+    <h3 id="mTitle">👥 La promo</h3>
+    <p>Un nom par ligne. Les apprenants déjà présents gardent leurs statistiques ; les noms retirés disparaissent.</p>
+    <textarea id="namesInput" placeholder="Alice Martin&#10;Bilal Haddad&#10;Chloé Nguyen&#10;…"></textarea>
+    <div class="row">
+      <button class="btn primary" id="saveNames">Enregistrer</button>
+      <button class="btn" id="closeModal">Fermer</button>
+    </div>
+    <hr>
+    <p><b>Sauvegarde</b> : l'historique est enregistré dans ce navigateur. Exporte-le pour le garder ou le transmettre à un·e collègue.</p>
+    <div class="row">
+      <button class="btn" id="exportBtn">⬇️ Exporter (.json)</button>
+      <label class="btn" for="importInput">⬆️ Importer</label>
+      <input type="file" id="importInput" accept="application/json,.json" hidden>
+    </div>
+    <hr>
+    <div class="row">
+      <button class="btn" id="resetWeights">⚖️ Remettre les chances à égalité</button>
+      <button class="btn danger" id="clearHist">🗑️ Effacer l'historique</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
